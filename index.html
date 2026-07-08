@@ -597,17 +597,57 @@
       transform: scale(1.09);
       box-shadow: 0 18px 55px var(--tq-g);
     }
+    /* Modal de la gran pregunta */
+    #pregunta-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0c091f; /* Totalmente opaco para ocultar la página principal por detrás */
+      z-index: 99999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+    #pregunta-modal.on {
+      display: flex;
+      opacity: 1;
+    }
+    /* Cielo estrellado para el modal */
+    .modal-stars-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .modal-content {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    
     #btn-no {
       position: fixed;
       background: transparent;
-      border: 1px solid rgba(150,150,150,.25);
+      border: 1px solid rgba(150,150,150,.35);
       border-radius: 100px;
       padding: 14px 36px;
       font-size: .95rem;
       color: var(--muted);
       cursor: pointer;
-      z-index: 5;
+      z-index: 100000; /* Siempre encima del modal */
       user-select: none;
+      display: none; /* Oculto hasta que se active el modal */
       opacity: 0;
       transition: opacity .5s ease, left .18s cubic-bezier(.22,.68,0,1.2), top .18s cubic-bezier(.22,.68,0,1.2);
     }
@@ -1274,6 +1314,49 @@
 </section>
 
 <!-- ══════════════════════════════════════════════════════
+     PREGUNTA
+══════════════════════════════════════════════════════ -->
+<section id="pregunta">
+  <div class="r">
+    <p class="label">El final de esta sorpresa</p>
+    <h2 class="title">Tengo una <span class="grad">pregunta</span> especial para ti... 🖤</h2>
+    <p class="ask-teaser-sub">He preparado todo esto para decirte algo que llevo guardando mucho tiempo. ¿Estás lista?</p>
+    <button class="enter-btn" style="margin-top: 24px;" onclick="showQuestionModal()">Mirar pregunta 💌</button>
+  </div>
+</section>
+
+<!-- Modal de la Gran Pregunta (Fullscreen Inmersivo) -->
+<div id="pregunta-modal">
+  <div class="modal-stars-wrap"></div>
+  <div class="modal-content">
+    <h2 class="ask-title">
+      Emily,<br>
+      <span class="grad">¿quieres ser mi novia?</span>
+    </h2>
+    <p class="ask-sub">
+      Hace meses que quiero preguntarte esto.<br>
+      Hoy, finalmente, me animé.
+    </p>
+    <div class="btns" id="btns-area">
+      <button id="btn-si" onclick="celebrate()">Sí 💕</button>
+    </div>
+  </div>
+</div>
+
+<!-- No button — lives at body level so parent opacity never hides it -->
+<button id="btn-no" aria-label="No" style="display: none; opacity: 0;">No</button>
+<div id="no-counter"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     CELEBRATION OVERLAY
+══════════════════════════════════════════════════════ -->
+<div id="celebration">
+  <div class="cel-hearts">🖤 💕 🖤</div>
+  <h2 class="cel-title">¡Sí! 🎉</h2>
+  <p class="cel-sub">Sabía que dirías eso, negrita 🖤</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
      MÚSICA
 ══════════════════════════════════════════════════════ -->
 <section id="musica">
@@ -1334,26 +1417,34 @@
      LA PREGUNTA
 ══════════════════════════════════════════════════════ -->
 <section id="pregunta">
-  <h2 class="ask-title r">
-    Emily,<br>
-    <span class="grad">¿quieres ser mi novia?</span>
-  </h2>
-  <p class="ask-sub r">
-    Hace meses que quiero preguntarte esto.<br>
-    Hoy, finalmente, me animé.
-  </p>
-  <div class="btns r" id="btns-area">
-    <button id="btn-si" onclick="celebrate()">Sí 💕</button>
+  <div class="r">
+    <p class="label">El final de esta sorpresa</p>
+    <h2 class="title">Tengo una <span class="grad">pregunta</span> especial para ti... 🖤</h2>
+    <p class="ask-teaser-sub">He preparado todo esto para decirte algo que llevo guardando mucho tiempo. ¿Estás lista?</p>
+    <button class="enter-btn" style="margin-top: 24px;" onclick="showQuestionModal()">Mirar pregunta 💌</button>
   </div>
 </section>
 
-<!-- No button — lives at body level so parent opacity never hides it -->
-<button id="btn-no" aria-label="No" style="opacity:0">No</button>
+<div id="pregunta-modal">
+  <div class="modal-stars-wrap"></div>
+  <div class="modal-content">
+    <h2 class="ask-title">
+      Emily,<br>
+      <span class="grad">¿quieres ser mi novia?</span>
+    </h2>
+    <p class="ask-sub">
+      Hace meses que quiero preguntarte esto.<br>
+      Hoy, finalmente, me animé.
+    </p>
+    <div class="btns" id="btns-area">
+      <button id="btn-si" onclick="celebrate()">Sí 💕</button>
+    </div>
+  </div>
+</div>
+
+<button id="btn-no" aria-label="No" style="display: none; opacity: 0;">No</button>
 <div id="no-counter"></div>
 
-<!-- ══════════════════════════════════════════════════════
-     CELEBRATION OVERLAY
-══════════════════════════════════════════════════════ -->
 <div id="celebration">
   <div class="cel-hearts">🖤 💕 🖤</div>
   <h2 class="cel-title">¡Sí! 🎉</h2>
@@ -1572,7 +1663,6 @@ function moveNoAway(cx, cy) {
   var dist = Math.sqrt(dx * dx + dy * dy) || 1;
   var step = 190;
 
-  /* Try primary direction, then two perpendiculars */
   var candidates = [
     { x: noX + (dx / dist) * step,  y: noY + (dy / dist) * step  },
     { x: noX + (dy / dist) * step,  y: noY - (dx / dist) * step  },
@@ -1587,7 +1677,6 @@ function moveNoAway(cx, cy) {
     if (!overlapsYes(cand.x, cand.y)) { chosen = cand; break; }
   }
   if (!chosen) {
-    /* All candidates overlap — move to opposite corner of viewport */
     chosen = { x: vw * 0.1, y: vh * 0.1 };
     if (cx < vw / 2) chosen.x = vw * 0.9 - 130;
     if (cy < vh / 2) chosen.y = vh * 0.9 - 54;
@@ -1597,32 +1686,106 @@ function moveNoAway(cx, cy) {
   btnNo.style.left = noX + 'px';
   btnNo.style.top  = noY + 'px';
   showCounter();
+
+  // Reiniciar el intervalo autónomo para que no salte encima del escape
+  if (noAutoInterval) {
+    clearInterval(noAutoInterval);
+    noAutoInterval = setInterval(moveNoToRandom, 1500);
+  }
+}
+
+function showQuestionModal() {
+  var modal = document.getElementById('pregunta-modal');
+  if (modal) {
+    modal.classList.add('on');
+    
+    // Generar estrellas dinámicas en el modal
+    var starsWrap = modal.querySelector('.modal-stars-wrap');
+    if (starsWrap && starsWrap.children.length === 0) {
+      for (var i = 0; i < 45; i++) {
+        var star = document.createElement('div');
+        star.style.position = 'absolute';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.width = (0.5 + Math.random() * 2) + 'px';
+        star.style.height = star.style.width;
+        star.style.backgroundColor = Math.random() > 0.5 ? '#4ECDC4' : '#C8A2C8';
+        star.style.borderRadius = '50%';
+        star.style.opacity = 0.2 + Math.random() * 0.8;
+        // Animación de centelleo aleatorio
+        star.style.animation = 'glow ' + (1.5 + Math.random() * 2) + 's ease-in-out infinite';
+        starsWrap.appendChild(star);
+      }
+    }
+    
+    btnNo.style.display = 'inline-block';
+    btnNo.offsetHeight; // force reflow
+    btnNo.style.opacity = '1';
+    initNoBtn();
+  }
+}
+
+var noInitialized = false;
+var noAutoInterval = null;
+
+function randomNoPos() {
+  var vw = window.innerWidth;
+  var vh = window.innerHeight;
+  var si = document.getElementById('btn-si');
+  var siRect = si ? si.getBoundingClientRect() : { left: -999, top: -999, right: -999, bottom: -999 };
+  var margin = 80;
+  var nx, ny, tries = 0;
+  do {
+    nx = 20 + Math.random() * (vw - 160);
+    ny = 20 + Math.random() * (vh - 80);
+    tries++;
+  } while (tries < 20 && (
+    nx > siRect.left - margin && nx < siRect.right  + margin &&
+    ny > siRect.top  - margin && ny < siRect.bottom + margin
+  ));
+  return { x: nx, y: ny };
+}
+
+function moveNoToRandom() {
+  var pos = randomNoPos();
+  noX = pos.x;
+  noY = pos.y;
+  btnNo.style.left = noX + 'px';
+  btnNo.style.top  = noY + 'px';
 }
 
 function initNoBtn() {
   if (noInitialized) return;
   noInitialized = true;
 
+  // Posición inicial: al lado del Sí
+  var siBtn = document.getElementById('btn-si');
+  var siRect = siBtn.getBoundingClientRect();
+
   if (isMobile) {
-    /* Mobile: position based purely on screen size — independent of DOM
-       animations so getBoundingClientRect timing doesn't matter */
-    noX = window.innerWidth  / 2 - 44;
-    noY = window.innerHeight * 0.72;
-    noX = Math.max(10, Math.min(window.innerWidth  - 120, noX));
-    noY = Math.max(10, Math.min(window.innerHeight -  54, noY));
+    noX = siRect.left + (siRect.width / 2) - 44;
+    noY = siRect.bottom + 48;
+  } else {
+    noX = siRect.right + 28;
+    noY = siRect.top + (siRect.height / 2) - 24;
+  }
+  noX = Math.max(20, Math.min(window.innerWidth - 130, noX));
+  noY = Math.max(20, Math.min(window.innerHeight - 60, noY));
 
-    btnNo.style.left    = noX + 'px';
-    btnNo.style.top     = noY + 'px';
-    btnNo.style.opacity = '1';
+  btnNo.style.left = noX + 'px';
+  btnNo.style.top  = noY + 'px';
 
-    /* Escape on touchstart — fires before the tap registers */
+  // Movimiento autónomo continuo — nunca se queda quieto
+  if (noAutoInterval) clearInterval(noAutoInterval);
+  noAutoInterval = setInterval(moveNoToRandom, 1500);
+
+  if (isMobile) {
     btnNo.addEventListener('touchstart', function (e) {
       e.preventDefault();
       var t = e.touches[0];
       moveNoAway(t.clientX, t.clientY);
     }, { passive: false });
 
-    /* Keep escaping if finger chases it */
     btnNo.addEventListener('touchmove', function (e) {
       e.preventDefault();
       var t = e.touches[0];
@@ -1630,35 +1793,11 @@ function initNoBtn() {
     }, { passive: false });
 
   } else {
-    /* Desktop: wait for scroll-reveal animations to settle, then read DOM */
-    setTimeout(function () {
-      var r = btnsArea.getBoundingClientRect();
-      noX = r.right + 28;
-      noY = r.top + r.height / 2;
-      noX = Math.min(noX, window.innerWidth - 130);
-
-      btnNo.style.left    = noX + 'px';
-      btnNo.style.top     = noY + 'px';
-      btnNo.style.opacity = '1';
-
-      btnNo.addEventListener('mouseenter', function (e) { moveNoAway(e.clientX, e.clientY); });
-      btnNo.addEventListener('mousemove',  function (e) { moveNoAway(e.clientX, e.clientY); });
-    }, 400);
+    btnNo.addEventListener('mouseenter', function (e) { moveNoAway(e.clientX, e.clientY); });
+    btnNo.addEventListener('mousemove',  function (e) { moveNoAway(e.clientX, e.clientY); });
   }
 }
 
-window.addEventListener('load', function () {
-  /* Fire as soon as any pixel of #pregunta is visible (threshold 0) */
-  var preguntaObs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        initNoBtn();          /* guarded by noInitialized flag inside */
-        preguntaObs.disconnect(); /* stop observing after first trigger */
-      }
-    });
-  }, { threshold: 0 });
-  preguntaObs.observe(document.getElementById('pregunta'));
-});
 
 /* ─── CONFETTI ───────────────────────────────────────── */
 function startConfetti() {
