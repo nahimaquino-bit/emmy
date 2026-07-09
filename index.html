@@ -655,7 +655,7 @@
     /* ─── CELEBRATION ───────────────────────────────────── */
     #celebration {
       display: none;
-      position: fixed; inset: 0; z-index: 100;
+      position: fixed; inset: 0; z-index: 200000;
       background: rgba(7,5,15,.96);
       flex-direction: column;
       align-items: center; justify-content: center;
@@ -1218,56 +1218,78 @@
 </section>
 
 <!-- ══════════════════════════════════════════════════════
-     HISTORIA
-══════════════════════════════════════════════════════ -->
-<section id="historia">
-  <div class="date-pill r">✦ &nbsp; 1 de noviembre · 2025 &nbsp; ✦</div>
-  <div class="r">
-    <p class="label">Nuestra historia</p>
-    <h2 class="title">Todo lo que <span class="grad">siento</span></h2>
-    <div class="divider"></div>
-  </div>
-
-  <p class="story-body r">
-    Recuerdo ese <span>1 de noviembre</span> como si fuera ayer. Cuando te vi por primera vez, tan linda y tan tímida, no tuve miedo de hablarte porque sabía que eras especial. Y así, simplemente sucedió — ese beso fue tan lindo y tan especial, aunque no nos conocíamos. Supe en ese momento que era el inicio de algo muy lindo.
-    <br><br>
-    Después, cuando salimos por primera vez al cine… <em>jajaja, llegamos tarde</em>, y parece que se nos hizo costumbre. Recuerdo que todas nuestras salidas eran muy lindas y especiales, como cuando fuimos a armar ese muñequito de Legos.
-    <br><br>
-    Lamentablemente, por miedos y errores de mi parte, tuve que tomar una mala decisión. Pero en ese tiempo que no estuvimos juntos me di cuenta de muchas cosas. Una de ellas: <em>un amor incomprensible</em> — aunque no te tenía a mi lado, siempre estabas presente. Y aunque tenía miedo de sentir algo, decidí luchar contra mis miedos, porque sabía que tú eras especial y eras la persona correcta.
-    <br><br>
-    Tenemos tantas cosas en común que siento que fuimos hechos el uno para el otro. Y aunque en su momento te dije que no sabía si iba a llegar a sentir amor… <em>te mentí, porque tenía miedo.</em> Porque ya lo estaba sintiendo.
-    <br><br>
-    Por eso hoy, un <span>10 de julio</span> que es y será un día muy especial, quiero que sepas que ese miedo ya no está. Estoy completamente enamorado de ti. Cada día que pasa lo siento más, y creo que ya llegó el momento de decirlo.
-  </p>
-
-  <div class="story-declaration r">
-    <p class="declaration-name">Emily Valentina Gallardo Benavides,</p>
-    <p class="declaration-from">yo, Nahim Aquino,</p>
-    <p class="declaration-words">en otras palabras:</p>
-    <h3 class="te-amo">¡Te Amo!</h3>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════════════════
      GALERÍA
 ══════════════════════════════════════════════════════ -->
 <section id="galeria">
   <div class="r">
-    <p class="label">Momentos</p>
-    <h2 class="title">Nuestras <span class="grad">fotos</span></h2>
+    <p class="label">Empecemos por aquí</p>
+    <h2 class="title">Los momentos que más <span class="grad">guardo</span></h2>
     <div class="divider"></div>
   </div>
-
-  <!-- Carousel -->
   <div class="carousel-wrap r">
     <div class="carousel-track" id="carr-track"></div>
     <button class="carr-btn" id="carr-prev" aria-label="Anterior">&#8592;</button>
     <button class="carr-btn" id="carr-next" aria-label="Siguiente">&#8594;</button>
   </div>
-
   <div class="carr-dots" id="carr-dots"></div>
-  <p class="carr-hearts r">cada foto guarda <span>un momento tuyo</span> 🖤</p>
+  <p class="carr-hearts r">cada foto es un pedacito de <span>lo que siento por ti</span> 🖤</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     MÚSICA
+══════════════════════════════════════════════════════ -->
+<section id="musica">
+  <div class="r">
+    <p class="label">Y con esos recuerdos siempre viene una canción…</p>
+    <h2 class="title">La que más me <span class="grad">recuerda a ti</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="music-box r">
+    <p class="music-song">"Corazón"</p>
+    <p class="music-artist">Danny Ocean</p>
+    
+    <!-- Tocadiscos con aguja concéntrico -->
+    <div class="vinyl-container" id="vinyl-player">
+      <div class="vinyl-needle"></div>
+      <div class="vinyl-record" id="music-vinyl">
+        <div class="vinyl-label"></div>
+      </div>
+    </div>
+    
+    <p class="music-quote">
+      "…y si me enamoro de ti<br>
+      es porque no pude evitarlo,<br>
+      porque algo tuyo me atrapó…"
+    </p>
+    <p class="music-common-label">Artistas que tenemos en común 🎧</p>
+    <div class="tags">
+      <span class="tag">Trueno</span>
+      <span class="tag">Wos</span>
+      <span class="tag">Álvaro Díaz</span>
+      <span class="tag">Danny Ocean</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     EL PARQUE
+══════════════════════════════════════════════════════ -->
+<section id="parque">
+  <div class="r">
+    <p class="label">También hay un lugar que me recuerda a ti…</p>
+    <h2 class="title">Ese rincón que se siente <span class="grad">nuestro</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="park-photo-wrap r">
+    <img src="photos/1.jpeg" alt="Nuestro parque" class="park-photo" />
+    <div class="park-photo-overlay"></div>
+  </div>
+  <p class="park-text r">
+    El parque cerca de tu casa.<br>
+    Esa vista a la ciudad que parece sacada de una película.<br>
+    Esos momentos contigo, en silencio, mirando todo eso juntos…<br>
+    <em>son los que más guardo.</em>
+  </p>
 </section>
 
 <!-- ══════════════════════════════════════════════════════
@@ -1275,8 +1297,8 @@
 ══════════════════════════════════════════════════════ -->
 <section id="gustos">
   <div class="r">
-    <p class="label">Lo que me encantas</p>
-    <h2 class="title">Las cosas que me <span class="grad">roban el aliento</span></h2>
+    <p class="label">Y si te preguntaras por qué…</p>
+    <h2 class="title">Esto es lo que me tiene <span class="grad">completamente enamorado</span></h2>
     <div class="divider"></div>
   </div>
   <div class="cards">
@@ -1314,7 +1336,38 @@
 </section>
 
 <!-- ══════════════════════════════════════════════════════
-     PREGUNTA
+     HISTORIA
+══════════════════════════════════════════════════════ -->
+<section id="historia">
+  <div class="date-pill r">✦ &nbsp; 1 de noviembre · 2025 &nbsp; ✦</div>
+  <div class="r">
+    <p class="label">Pero dejame contarte cómo empezó todo…</p>
+    <h2 class="title">La historia de <span class="grad">nosotros</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <p class="story-body r">
+    Recuerdo ese <span>1 de noviembre</span> como si fuera ayer. Cuando te vi por primera vez, tan linda y tan tímida, no tuve miedo de hablarte porque sabía que eras especial. Y así, simplemente sucedió — ese beso fue tan lindo y tan especial, aunque no nos conocíamos. Supe en ese momento que era el inicio de algo muy lindo.
+    <br><br>
+    Después, cuando salimos por primera vez al cine… <em>jajaja, llegamos tarde</em>, y parece que se nos hizo costumbre. Recuerdo que todas nuestras salidas eran muy lindas y especiales, como cuando fuimos a armar ese muñequito de Legos.
+    <br><br>
+    Lamentablemente, por miedos y errores de mi parte, tuve que tomar una mala decisión. Pero en ese tiempo que no estuvimos juntos me di cuenta de muchas cosas. Una de ellas: <em>un amor incomprensible</em> — aunque no te tenía a mi lado, siempre estabas presente. Y aunque tenía miedo de sentir algo, decidí luchar contra mis miedos, porque sabía que tú eras especial y eras la persona correcta.
+    <br><br>
+    Tenemos tantas cosas en común que siento que fuimos hechos el uno para el otro. Y aunque en su momento te dije que no sabía si iba a llegar a sentir amor… <em>te mentí, porque tenía miedo.</em> Porque ya lo estaba sintiendo.
+    <br><br>
+    Por eso hoy, un <span>10 de julio</span> que es y será un día muy especial, quiero que sepas que ese miedo ya no está. Estoy completamente enamorado de ti. Cada día que pasa lo siento más, y creo que ya llegó el momento de decirlo.
+  </p>
+
+  <div class="story-declaration r">
+    <p class="declaration-name">Emily Valentina Gallardo Benavides,</p>
+    <p class="declaration-from">yo, Nahim Aquino,</p>
+    <p class="declaration-words">en otras palabras:</p>
+    <h3 class="te-amo">¡Te Amo!</h3>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     LA PREGUNTA
 ══════════════════════════════════════════════════════ -->
 <section id="pregunta">
   <div class="r">
@@ -1356,100 +1409,6 @@
   <p class="cel-sub">Sabía que dirías eso, negrita 🖤</p>
 </div>
 
-<!-- ══════════════════════════════════════════════════════
-     MÚSICA
-══════════════════════════════════════════════════════ -->
-<section id="musica">
-  <div class="r">
-    <p class="label">Lo que nos une</p>
-    <h2 class="title">Nuestra <span class="grad">canción</span></h2>
-    <div class="divider"></div>
-  </div>
-  <div class="music-box r">
-    <p class="music-song">"Corazón"</p>
-    <p class="music-artist">Danny Ocean</p>
-    
-    <!-- Tocadiscos con aguja concéntrico -->
-    <div class="vinyl-container" id="vinyl-player">
-      <div class="vinyl-needle"></div>
-      <div class="vinyl-record" id="music-vinyl">
-        <div class="vinyl-label"></div>
-      </div>
-    </div>
-    
-    <p class="music-quote">
-      "…y si me enamoro de ti<br>
-      es porque no pude evitarlo,<br>
-      porque algo tuyo me atrapó…"
-    </p>
-    <p class="music-common-label">Artistas que tenemos en común 🎧</p>
-    <div class="tags">
-      <span class="tag">Trueno</span>
-      <span class="tag">Wos</span>
-      <span class="tag">Álvaro Díaz</span>
-      <span class="tag">Danny Ocean</span>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════════════
-     EL PARQUE
-══════════════════════════════════════════════════════ -->
-<section id="parque">
-  <div class="r">
-    <p class="label">Mi lugar favorito contigo</p>
-    <h2 class="title">La vista desde el <span class="grad">parque de tu casa</span></h2>
-    <div class="divider"></div>
-  </div>
-  <div class="park-photo-wrap r">
-    <img src="photos/1.jpeg" alt="Nuestro parque" class="park-photo" />
-    <div class="park-photo-overlay"></div>
-  </div>
-  <p class="park-text r">
-    El parque cerca de tu casa.<br>
-    Esa vista a la ciudad que parece sacada de una película.<br>
-    Esos momentos contigo, en silencio, mirando todo eso juntos…<br>
-    <em>son los que más guardo.</em>
-  </p>
-</section>
-
-<!-- ══════════════════════════════════════════════════════
-     LA PREGUNTA
-══════════════════════════════════════════════════════ -->
-<section id="pregunta">
-  <div class="r">
-    <p class="label">El final de esta sorpresa</p>
-    <h2 class="title">Tengo una <span class="grad">pregunta</span> especial para ti... 🖤</h2>
-    <p class="ask-teaser-sub">He preparado todo esto para decirte algo que llevo guardando mucho tiempo. ¿Estás lista?</p>
-    <button class="enter-btn" style="margin-top: 24px;" onclick="showQuestionModal()">Mirar pregunta 💌</button>
-  </div>
-</section>
-
-<div id="pregunta-modal">
-  <div class="modal-stars-wrap"></div>
-  <div class="modal-content">
-    <h2 class="ask-title">
-      Emily,<br>
-      <span class="grad">¿quieres ser mi novia?</span>
-    </h2>
-    <p class="ask-sub">
-      Hace meses que quiero preguntarte esto.<br>
-      Hoy, finalmente, me animé.
-    </p>
-    <div class="btns" id="btns-area">
-      <button id="btn-si" onclick="celebrate()">Sí 💕</button>
-    </div>
-  </div>
-</div>
-
-<button id="btn-no" aria-label="No" style="display: none; opacity: 0;">No</button>
-<div id="no-counter"></div>
-
-<div id="celebration">
-  <div class="cel-hearts">🖤 💕 🖤</div>
-  <h2 class="cel-title">¡Sí! 🎉</h2>
-  <p class="cel-sub">Sabía que dirías eso, negrita 🖤</p>
-</div>
 
 <script>
 /* ─── STARS ──────────────────────────────────────────── */
@@ -1845,6 +1804,11 @@ function startConfetti() {
 }
 
 function celebrate() {
+  // Cerrar el modal de la pregunta antes de mostrar celebración
+  var modal = document.getElementById('pregunta-modal');
+  if (modal) modal.classList.remove('on');
+  // Detener el movimiento del botón No
+  if (noAutoInterval) { clearInterval(noAutoInterval); noAutoInterval = null; }
   document.getElementById('celebration').classList.add('on');
   startConfetti();
 }
